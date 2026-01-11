@@ -1,0 +1,418 @@
+/* --- RESET E CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #050505;
+    --cyan: #00F2FF;
+    --white: #ffffff;
+    --gray: #a0a0a0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.cyan { color: var(--cyan); }
+
+/* --- HEADER E NAVEGAÇÃO --- */
+header {
+    background: rgba(5, 5, 5, 0.95);
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px; /* Mantém o logo em um tamanho profissional */
+    width: auto;
+    object-fit: contain;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--cyan);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 { 
+    font-size: 2.5rem; 
+    margin-bottom: 20px; 
+}
+
+.btn-main {
+    display: inline-block;
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn-main:hover {
+    background: var(--cyan);
+    color: var(--dark);
+    box-shadow: 0 0 30px var(--cyan);
+}
+
+/* --- CARROSSEL 400x400 (FOCO CENTRAL) --- */
+.portfolio {
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.carousel-container {
+    display: flex;
+    gap: 50px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 80px 0;
+    /* Centraliza o item de 400px no meio da tela */
+    padding-left: calc(50% - 200px); 
+    padding-right: calc(50% - 200px);
+    scrollbar-width: none;
+}
+
+.carousel-container::-webkit-scrollbar { display: none; }
+
+.main-carousel .carousel-item {
+    flex: 0 0 400px; /* Fixa a largura em 400px */
+    height: 400px;   /* Fixa a altura em 400px */
+    background: #111;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #222;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    scroll-snap-align: center;
+}
+
+/* FORMATO DAS IMAGENS: Impede distorção */
+.img-capa {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Corta as sobras para preencher o quadrado perfeitamente */
+    display: block;
+}
+
+/* Estilo do item selecionado (em foco) */
+.main-carousel .carousel-item.active {
+    opacity: 1;
+    transform: scale(1.2); /* Zoom de destaque */
+    border-color: var(--cyan);
+    box-shadow: 0 0 40px rgba(0, 242, 255, 0.25);
+    z-index: 10;
+}
+
+/* Itens que não estão no centro (apagados) */
+.main-carousel .carousel-item:not(.active) {
+    opacity: 0.2;
+    transform: scale(0.8);
+    z-index: 1;
+}
+
+/* CAIXA DE INFORMAÇÕES: Flutuando sobre a imagem */
+.item-info { 
+    position: absolute; 
+    bottom: 0; 
+    left: 0;
+    width: 100%;
+    padding: 25px 20px; 
+    text-align: center; 
+    background: linear-gradient(transparent, rgba(0,0,0,0.95)); 
+    z-index: 2;
+}
+
+.item-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.btn-ver-mais {
+    background: transparent;
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    padding: 8px 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    border-radius: 4px;
+}
+
+.btn-ver-mais:hover {
+    background: var(--cyan);
+    color: var(--dark);
+}
+
+/* --- MODAL DA GALERIA (FORMATO HORIZONTAL) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    margin: 5vh auto; 
+    width: 95%;
+    /* 1. CONTROLE MANUAL DE LARGURA: Pode aumentar ou diminuir aqui */
+    max-width: 1000px; 
+    position: relative;
+    background: #111;
+    padding: 20px;
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+}
+
+.modal-title-glow {
+    text-align: center;
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 35px;
+    color: var(--cyan);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.modal-carousel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal-carousel-inner::-webkit-scrollbar {
+    display: none; /* Esconde barra no Chrome/Safari */
+}
+
+.modal-carousel-inner {
+    display: flex;
+    overflow-x: auto; /* Permite rolagem horizontal */
+    scroll-snap-type: x mandatory; /* Força a imagem a "travar" no centro */
+    scroll-behavior: smooth;
+    width: 100%;
+    scrollbar-width: none; /* Esconde barra no Firefox */
+}
+
+.modal-carousel-inner .carousel-item {
+    min-width: 100%;
+    height: 65vh; 
+    flex-shrink: 0;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    /* ALTERADO: Agora usa a mesma cor do modal (#111) */
+    background: #111; 
+}
+
+.modal-carousel-inner img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important; 
+    max-height: 100% !important;
+    object-fit: contain !important; 
+    display: block;
+    /* ALTERADO: Fundo da imagem também para #111 */
+    background-color: #111 !important;
+}
+
+.modal-nav {
+    background: rgba(0, 242, 255, 0.1);
+    color: var(--cyan);
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+    /* Coloca as setas um pouco para fora da imagem se houver espaço */
+    margin: 0 10px; 
+}
+
+.modal-nav:hover {
+    background: var(--cyan);
+    color: var(--dark);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 15px;
+}
+
+/* --- FOOTER --- */
+footer {
+    background: #000;
+    padding: 80px 0 40px;
+    border-top: 2px solid var(--cyan);
+}
+
+.footer-flex-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap; 
+    gap: 40px;
+    text-align: center;
+}
+
+.footer-block {
+    flex: 1;
+    min-width: 300px;
+}
+
+.footer-block h3 {
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+}
+
+.footer-link-wrapper {
+    margin-bottom: 12px;
+}
+
+.footer-link {
+    display: inline-block;
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 10px var(--cyan);
+}
+
+.whatsapp-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.whatsapp-link {
+    display: inline-block;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.whatsapp-link:hover { color: var(--cyan); }
+
+.footer-divider {
+    width: 1px;
+    height: 120px;
+    background: rgba(0, 242, 255, 0.2);
+    align-self: center;
+}
+
+.copy {
+    text-align: center;
+    margin-top: 80px;
+    color: #333;
+    font-size: 0.75rem;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .carousel-container {
+        padding-left: calc(50% - 140px);
+        padding-right: calc(50% - 140px);
+    }
+
+    .main-carousel .carousel-item {
+        flex: 0 0 280px; /* Reduz o tamanho no celular */
+        height: 320px;
+    }
+
+    .footer-flex-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-divider { display: none; }
+    
+    .hero h1 { font-size: 1.8rem; }
+}

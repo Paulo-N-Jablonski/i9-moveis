@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>i9 Móveis Sob Medida</title>
+    <link rel="icon" type="image/jpeg" href="img/icone.png">
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header>
+      <div class="container nav-container">
+        <div class="logo">
+          <img src="img/icone.png" alt="i9 Móveis Sob Medida" />
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#portfolio">Ambientes</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Transformando espaços, <span class="cyan">realizando sonhos.</span></h1>
+        <p>Móveis sob medida com alto padrão de acabamento e design moderno.</p>
+        <a href="https://wa.me/5548996778230" class="btn-main">SOLICITAR ORÇAMENTO</a>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2 class="section-title">Nossos Ambientes</h2>
+        <div class="carousel-container main-carousel" id="mainCarousel">
+          
+          <div class="carousel-item" data-index="0">
+            <img src="img/cozinha/foto1.jpg" alt="Cozinha" class="img-capa">
+            <div class="item-info">
+              <h3>Cozinha</h3>
+              <button class="btn-ver-mais" data-category="cozinha">VER MAIS</button>
+            </div>
+          </div>
+
+          <div class="carousel-item" data-index="1">
+            <img src="img/banheiro/foto1.jpg" alt="Banheiro" class="img-capa">
+            <div class="item-info">
+              <h3>Banheiro</h3>
+              <button class="btn-ver-mais" data-category="banheiro">VER MAIS</button>
+            </div>
+          </div>
+
+          <div class="carousel-item" data-index="2">
+            <img src="img/quarto/foto1.jpg" alt="Quarto" class="img-capa">
+            <div class="item-info">
+              <h3>Quarto de Casal</h3>
+              <button class="btn-ver-mais" data-category="quarto_casal">VER MAIS</button>
+            </div>
+          </div>
+
+          <div class="carousel-item" data-index="3">
+            <img src="img/escritorio/foto1.jpg" alt="Escritório" class="img-capa">
+            <div class="item-info">
+              <h3>Escritório</h3>
+              <button class="btn-ver-mais" data-category="escritorio">VER MAIS</button>
+            </div>
+          </div>
+
+          <div class="carousel-item" data-index="4">
+            <img src="img/closet/foto1.jpg" alt="Closet" class="img-capa">
+            <div class="item-info">
+              <h3>Closet</h3>
+              <button class="btn-ver-mais" data-category="closet">VER MAIS</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div id="modalGaleria" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">×</span>
+        <h2 id="modalTitle" class="cyan modal-title-glow">Categoria</h2>
+        <div class="modal-carousel-wrapper">
+          <button class="modal-nav prev">❮</button>
+          <div id="modalCarouselInner" class="modal-carousel-inner"></div>
+          <button class="modal-nav next">❯</button>
+        </div>
+        <div class="modal-footer">
+          <a href="https://wa.me/5548996778230" id="whatsappLinkModal" class="btn-main">ORÇAMENTO DESTE AMBIENTE</a>
+        </div>
+      </div>
+    </div>
+
+    <footer id="contato">
+      <div class="container footer-flex-container">
+        <div class="footer-block">
+          <h3>i9 Móveis Sob Medida</h3>
+          <div class="footer-link-wrapper">
+            <a href="https://maps.google.com" target="_blank" class="footer-link">📍 Santo Antônio da Patrulha - RS</a>
+          </div>
+          <div class="footer-link-wrapper">
+            <a href="#" target="_blank" class="footer-link">🔵 Facebook</a>
+          </div>
+          <div class="footer-link-wrapper">
+            <a href="#" target="_blank" class="footer-link">📸 Instagram</a>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-block">
+          <h3>Fale com um Especialista</h3>
+          <div class="whatsapp-group">
+            <div><a href="https://wa.me/5548996778230" class="whatsapp-link">(48) 99677-8230</a></div>
+            <div><a href="https://wa.me/5548996226908" class="whatsapp-link">(48) 99622-6908</a></div>
+          </div>
+        </div>
+      </div>
+      <p class="copy">© 2026 i9 Móveis. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
